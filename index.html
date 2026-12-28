@@ -82,13 +82,38 @@
     .contact-email a { color:#fff; }
     footer { background:#172129; color:#b8c1c7; padding:22px 0; font-size:12px; }
     .foot { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .menu-toggle,.mobile-contact { display:none; }
+    .about-lead { font-size:clamp(20px,2.5vw,26px); font-weight:650; margin:0 0 12px; }
+    .service-icon { width:28px; height:28px; display:block; margin-bottom:8px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    .stock-link { background:var(--ink); color:#fff; margin-top:20px; }
+    .line-link { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:10px 16px; background:#067b39; color:#fff; border-radius:3px; }
+    @media (max-width:767px) {
+      .head { position:relative; }
+      .brand-sub { white-space:nowrap; }
+      .menu-toggle { display:inline-flex; align-items:center; justify-content:center; min-width:48px; min-height:48px; background:white; border:1px solid var(--line); border-radius:3px; color:var(--ink); font:inherit; }
+      .head nav { display:none; position:absolute; top:100%; left:0; right:0; z-index:10; background:white; padding:12px; box-shadow:0 6px 16px #0002; }
+      .head nav.open { display:flex; flex-direction:column; gap:0; font-size:15px; }
+      .head nav a { display:block; padding:10px; }
+      .mobile-contact { position:fixed; z-index:20; bottom:0; left:0; right:0; display:flex; background:var(--ink); padding-bottom:env(safe-area-inset-bottom); }
+      .mobile-contact a { flex:1; min-height:52px; display:flex; align-items:center; justify-content:center; color:white; text-decoration:none; font-weight:650; font-size:14px; }
+      .mobile-contact a:last-child { background:#067b39; }
+      body { padding-bottom:calc(52px + env(safe-area-inset-bottom)); }
+      #about,#services,#information,#contact { padding:40px 0; }
+      .service-grid { margin-top:16px; }
+      .service { display:grid; grid-template-columns:32px 1fr; column-gap:12px; }
+      .service-icon { grid-row:1 / 4; margin:3px 0 0; }
+      .service h3 { margin:3px 0; }
+      .line-row img,.line-row .small { display:none; }
+      .line-row,.line-row > div,.line-link,.stock-link { width:100%; }
+      .line-link { margin-top:12px; }
+    }
     @media (max-width:700px) {
       .wrap { width:min(calc(100% - 32px),var(--max)); }
       .head { min-height:74px; }
       .brand img { width:42px; height:42px; }
       .brand-name { font-size:24px; }
       nav { gap:13px; font-size:11px; }
-      nav a:nth-child(2) { display:none; }
+
       .hero { min-height:430px; }
       .hero::before { background:linear-gradient(90deg,rgba(17,27,35,.78),rgba(17,27,35,.34)),url("assets/hero.jpg") 57% center/cover no-repeat; }
       .hero-content { padding-block:65px; }
@@ -108,7 +133,8 @@
       <img src="assets/logo.png" alt="">
       <span><span class="brand-name">t-zest</span><br><span class="brand-sub">USED CAR SALES</span></span>
     </a>
-    <nav aria-label="ページ内メニュー">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="page-nav" aria-label="メニューを開く">☰</button>
+    <nav id="page-nav" aria-label="ページ内メニュー">
       <a href="#about">t-zestについて</a>
       <a href="#services">サービス</a>
       <a href="#information">販売店情報</a>
@@ -134,10 +160,8 @@
     <div class="wrap">
       <p class="section-label">ABOUT</p>
       <h2>t-zestについて</h2>
-      <p class="intro">
-        t-zestでは、業者オークションより仕入れた中古車を販売しております。
-        お車のご購入やお乗り換え、下取りなど、お客様のご希望に合わせてご相談を承ります。
-      </p>
+      <p class="about-lead">あなたに合った一台を。</p>
+      <p class="intro">t-zestは、千葉県松戸市の中古車販売店です。業者オークションから仕入れた中古車を販売しています。<br>お車のご購入からお乗り換え、下取りまで、ご希望やご予算に合わせてお手伝いします。</p>
     </div>
   </section>
 
@@ -147,19 +171,22 @@
       <h2>サービス</h2>
       <div class="service-grid">
         <article class="service">
+          <svg class="service-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l3-6h12l3 6v4M3 12h18M5 16v2m14-2v2M7 14h1m8 0h1"/></svg>
           <span class="service-no">01 / SALES</span>
           <h3>中古車販売</h3>
-          <p>ご希望に合わせた中古車選びをご相談いただけます。</p>
+          <p>ご希望やご予算に合わせた中古車選びをお手伝いします。</p>
         </article>
         <article class="service">
+          <svg class="service-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7H4l4-4M4 17h16l-4 4M20 7l-4 4M4 17l4-4"/></svg>
           <span class="service-no">02 / CHANGE</span>
           <h3>お乗り換え相談</h3>
-          <p>お車の乗り換えについて、お気軽にご相談ください。</p>
+          <p>現在のお車から次のお車へ。お乗り換えをサポートします。</p>
         </article>
         <article class="service">
+          <svg class="service-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></svg>
           <span class="service-no">03 / TRADE-IN</span>
           <h3>下取り</h3>
-          <p>現在お乗りのお車の下取りについてもご相談を承ります。</p>
+          <p>現在お乗りのお車の下取りにも対応しています。</p>
         </article>
       </div>
     </div>
@@ -170,7 +197,7 @@
       <div>
         <p class="section-label">SHOP INFORMATION</p>
         <h2>販売店情報</h2>
-        <p class="intro">千葉県松戸市を拠点に、中古車販売・お乗り換え・下取りのご相談を承っております。</p>
+
       </div>
       <div>
         <table class="info-table">
@@ -179,8 +206,9 @@
           <tr><th>事業内容</th><td>中古車販売・お乗り換え相談・下取り</td></tr>
           <tr><th>営業時間</th><td>不定休<br>お電話にてご確認ください</td></tr>
           <tr><th>販売エリア</th><td>地域を限定せずご相談を承ります</td></tr>
-          <tr><th>掲載情報</th><td><a href="https://jmty.jp/s/profiles/600c2eaf97d4094b2c21da8f" target="_blank" rel="noopener">ジモティーの出品一覧を見る →</a></td></tr>
+          
         </table>
+        <a class="btn stock-link" href="https://jmty.jp/s/profiles/600c2eaf97d4094b2c21da8f" target="_blank" rel="noopener">ジモティーで販売車両を見る →</a>
       </div>
     </div>
   </section>
@@ -189,7 +217,7 @@
     <div class="wrap">
       <p class="section-label">CONTACT</p>
       <h2>お問い合わせ</h2>
-      <p class="contact-intro">お車の購入・お乗り換え・下取りについて、お気軽にお問い合わせください。</p>
+      <p class="contact-intro">まずは、お気軽にご相談ください。<br>お車についてのご質問やご相談は、お電話・公式LINEにて承ります。</p>
       <div class="contact-grid">
         <div class="contact-card">
           <div>
@@ -205,7 +233,7 @@
             <div class="line-row">
               <img src="assets/line-qr.png" alt="t-zest公式LINEの友だち追加QRコード">
               <div>
-                <strong>LINEからもご相談いただけます</strong>
+                <strong>LINEで気軽にお問い合わせ</strong>
                 <p class="small">友だち追加はこちら</p>
                 <a class="line-link" href="https://lin.ee/uYx1ZJo" target="_blank" rel="noopener">公式LINEを開く →</a>
               </div>
@@ -221,8 +249,27 @@
 <footer>
   <div class="wrap foot">
     <span>中古車販売 t-zest｜千葉県松戸市</span>
+    <a href="kobutsusho.html">古物営業法に基づく表示</a>
     <span>© t-zest</span>
   </div>
 </footer>
+<div class="mobile-contact" aria-label="お問い合わせ">
+  <a href="tel:08041214424">電話で相談</a>
+  <a href="https://lin.ee/uYx1ZJo" target="_blank" rel="noopener">LINEで相談</a>
+</div>
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('page-nav');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    toggle.textContent = open ? '×' : '☰';
+  }
+  toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); } });
+  matchMedia('(max-width:767px)').addEventListener('change', () => setMenu(false));
+</script>
 </body>
 </html>
